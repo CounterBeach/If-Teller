@@ -1,4 +1,4 @@
-# If Sound
+# If Teller
 
 Расширение для Visual Studio Code, которое воспроизводит звук при вводе `if `.
 
