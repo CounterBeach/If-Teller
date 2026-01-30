@@ -1,5 +1,5 @@
 {
-  "name": "if Teller",
+  "name": "if-teller",
   "publisher": "CounterBeach",
   "displayName": "if Teller",
   "description": "Запускает звук при вводе'if ' в IDE",
