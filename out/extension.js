@@ -43,10 +43,13 @@ function escapeShellArg(p) {
     // простая защита от пробелов/кавычек
     return `"${p.replace(/"/g, '\\"')}"`;
 }
+/**
+ * Воспроизведение звука
+ * @param soundFile
+ * @returns
+ */
 function playSound(soundFile) {
     const platform = process.platform;
-    // Важно: VS Code расширения не умеют играть звук “внутри себя”,
-    // поэтому вызываем системную команду.
     let cmd = null;
     if (platform === "win32") {
         // PowerShell: проиграть WAV
@@ -61,11 +64,11 @@ function playSound(soundFile) {
         // Linux: пробуем paplay, если нет — aplay
         cmd = `bash -lc "command -v paplay >/dev/null 2>&1 && paplay ${escapeShellArg(soundFile)} || aplay ${escapeShellArg(soundFile)}"`;
     }
-    if (!cmd)
+    if (!cmd) {
         return;
+    }
     (0, child_process_1.exec)(cmd, (err) => {
-        // молча игнорируем ошибки, чтобы не бесить пользователя всплывашками
-        // но можно раскомментировать для дебага:
+        // для дебага
         // if (err) console.error(err);
     });
 }
@@ -99,24 +102,28 @@ function activate(context) {
         }
     }));
     const onChange = vscode.workspace.onDidChangeTextDocument((event) => {
-        if (!enabled)
+        if (!enabled) {
             return;
-        if (!event.contentChanges.length)
+        }
+        if (!event.contentChanges.length) {
             return;
+        }
         const editor = vscode.window.activeTextEditor;
-        if (!editor)
+        if (!editor) {
             return;
-        if (editor.document.uri.toString() !== event.document.uri.toString())
+        }
+        if (editor.document.uri.toString() !== event.document.uri.toString()) {
             return;
-        // Берём последнюю правку (обычно это то, что ты только что ввёл)
+        }
         const change = event.contentChanges[event.contentChanges.length - 1];
         // Реагируем только на "ввод", а не на удаление
-        if (!change.text || change.text.length === 0)
+        if (!change.text || change.text.length === 0) {
             return;
+        }
         const now = Date.now();
-        if (now - lastPlayAt < cooldownMs)
+        if (now - lastPlayAt < cooldownMs) {
             return;
-        // Проверяем текст прямо перед курсором
+        }
         const lineText = event.document.lineAt(change.range.start.line).text;
         const end = change.range.start.character + change.text.length;
         const before = lineText.slice(Math.max(0, end - 60), end);
@@ -128,7 +135,6 @@ function activate(context) {
             // если пользователь сломал regex в настройках
             re = /\bif\s$/;
         }
-        // Триггер: по умолчанию \bif\s*\($  => "if(" или "if ("
         if (re.test(before)) {
             const soundFile = soundPathSetting && soundPathSetting.trim().length > 0
                 ? soundPathSetting.trim()

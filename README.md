@@ -1,23 +1,105 @@
 # If Sound
 
-Plays a sound when you type `if (` in VS Code.
+Расширение для Visual Studio Code, которое воспроизводит звук при вводе `if `.
 
-## Features
-- Sound feedback on typing `if (`
-- Configurable trigger pattern
-- Configurable cooldown
-- Custom sound file support
+---
 
-## Settings
-- `ifSound.enabled` — enable or disable sound
-- `ifSound.triggerPattern` — regex trigger (default: `\bif\s$`)
-- `ifSound.cooldownMs` — cooldown between sounds
-- `ifSound.soundPath` — custom sound file path
+## Возможности
 
-## Platform notes
-- Windows: WAV files recommended
-- macOS: uses `afplay`
-- Linux: uses `paplay` or `aplay`
+* Звуковой отклик при вводе `if `
+* Настраиваемый шаблон срабатывания (regex)
+* Настраиваемая задержка между воспроизведениями
+* Поддержка пользовательского звукового файла
 
-## License
+---
+
+## Настройки
+
+Расширение предоставляет следующие настройки:
+
+* `ifSound.enabled` — включить или отключить звук
+* `ifSound.triggerPattern` — регулярное выражение для срабатывания (по умолчанию: `\\bif\\s$`)
+* `ifSound.cooldownMs` — задержка между воспроизведением звуков (в миллисекундах)
+* `ifSound.soundPath` — путь к пользовательскому звуковому файлу
+
+---
+
+## Платформенные особенности
+
+* **Windows** — рекомендуется использовать WAV-файлы
+* **macOS** — используется системная утилита `afplay`
+* **Linux** — используется `paplay` или `aplay`
+
+---
+
+## Требования
+
+Для работы с проектом необходимо наличие следующих инструментов:
+
+### Обязательно
+
+* **Visual Studio Code ≥ 1.100.0**
+  Используется для разработки, отладки и запуска расширения.
+
+* **Node.js ≥ 18 (LTS)**
+  Необходим для установки зависимостей и сборки проекта.
+
+* **npm**
+  Устанавливается вместе с Node.js и используется для управления зависимостями и запуска скриптов.
+
+### Опционально (только для сборки и публикации)
+
+* **@vscode/vsce ≥ 3.7.1**
+  CLI-утилита для упаковки расширения в файл `.vsix` и публикации в Visual Studio Code Marketplace.
+
+  ```bash
+  npm install -g @vscode/vsce
+  ```
+
+### Не требуется
+
+Следующие инструменты использовались только при первоначальной генерации проекта и не требуются для дальнейшей разработки:
+
+* `yo`
+* `generator-code`
+
+---
+
+## Установка и запуск проекта
+
+```bash
+git clone <repository-url>
+cd <project-name>
+npm install
+```
+
+---
+
+## Компиляция
+
+Для компиляции TypeScript-кода в JavaScript выполните:
+
+```bash
+npm run compile
+```
+
+Результат компиляции будет помещён в каталог `out/`.
+
+Для автоматической перекомпиляции при изменениях можно использовать:
+
+```bash
+npm run watch
+```
+
+---
+
+## Запуск расширения
+
+1. Откройте папку проекта в Visual Studio Code
+2. Нажмите `F5`, чтобы запустить **Extension Development Host**
+
+---
+
+## Лицензия
+
 MIT

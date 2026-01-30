@@ -1,9 +1,9 @@
 {
-  "name": "if-vs-code",
+  "name": "if Teller",
   "publisher": "CounterBeach",
-  "displayName": "ifff VS Code",
-  "description": "Запускает звук при вводе 'if(' или 'if ' в VS Code",
-  "version": "0.0.1",
+  "displayName": "if Teller",
+  "description": "Запускает звук при вводе'if ' в IDE",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.100.0"
   },
@@ -14,12 +14,12 @@
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
-      "title": "If Sound",
+      "title": "if Teller",
       "properties": {
         "ifSound.enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Enable sound on typing 'if(' or 'if '"
+          "description": "Запускает звук при вводе'if ' в IDE"
         },
         "ifSound.soundPath": {
           "type": "string",

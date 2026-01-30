@@ -1,9 +1,13 @@
 # Change Log
 
-All notable changes to the "if-vs-code" extension will be documented in this file.
+Ну тут типа короче чейнджлог
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+## [0.0.1]
 
-## [Unreleased]
+- Проект создан
 
-- Initial release
+## [0.0.2]
+
+### Исправления
+- Уменьшена задержка срабатывания звука
+- Убрана отладочная плашка
