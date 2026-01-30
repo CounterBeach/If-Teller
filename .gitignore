@@ -1,11 +1,25 @@
-out/
-.vscode/
-.vscode-test/
-*.vsix
+# dependencies
 node_modules/
+
+# build output
+out/
+
+
+# vsix packages
+*.vsix
+
+# env & logs
 *.env
 *.log
+
+# OS junk
 .DS_Store
 Thumbs.db
+
+# editor config
+.vscode/
+.vscode-test/
+
+#other
 sounds/*.mp3
 vsc-extension-quickstart.md
