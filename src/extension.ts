@@ -41,17 +41,6 @@ function playSound(soundFile: string) {
   });
 }
 
-function getTextBeforeCursor(
-  doc: vscode.TextDocument,
-  pos: vscode.Position,
-  maxChars = 50
-) {
-  const line = doc.lineAt(pos.line).text;
-  const end = pos.character;
-  const start = Math.max(0, end - maxChars);
-  return line.slice(start, end);
-}
-
 export function activate(context: vscode.ExtensionContext) {
   // vscode.window.showInformationMessage("ifff запущен");
   const config = vscode.workspace.getConfiguration();
