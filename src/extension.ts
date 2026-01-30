@@ -20,7 +20,7 @@ function playSound(soundFile: string) {
   let cmd: string | null = null;
 
   if (platform === "win32") {
-    // PowerShell: проиграть WAV (MP3 можно, но сложнее; WAV проще всего)
+    // PowerShell: проиграть WAV
     cmd = `powershell -NoProfile -Command (New-Object Media.SoundPlayer ${escapeShellArg(soundFile)}).PlaySync();`;
   } else if (platform === "darwin") {
     // macOS
