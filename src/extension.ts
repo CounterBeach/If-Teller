@@ -53,7 +53,7 @@ function getTextBeforeCursor(
 }
 
 export function activate(context: vscode.ExtensionContext) {
-  vscode.window.showInformationMessage("ifff запущен");
+  // vscode.window.showInformationMessage("ifff запущен");
   const config = vscode.workspace.getConfiguration();
   let enabled = config.get<boolean>("ifSound.enabled", true);
   let triggerPattern = config.get<string>("ifSound.triggerPattern", "\\bif\\s*\\($");
@@ -66,7 +66,7 @@ export function activate(context: vscode.ExtensionContext) {
     const c = vscode.workspace.getConfiguration();
     enabled = c.get<boolean>("ifSound.enabled", true);
     triggerPattern = c.get<string>("ifSound.triggerPattern", "\\bif\\s*\\($");
-    cooldownMs = c.get<number>("ifSound.cooldownMs", 250);
+    cooldownMs = c.get<number>("ifSound.cooldownMs", 450);
     soundPathSetting = c.get<string>("ifSound.soundPath", "");
   };
 

@@ -24,17 +24,17 @@
         "ifSound.soundPath": {
           "type": "string",
           "default": "",
-          "description": "Path to sound file. If empty, uses extension's sounds/if.wav"
+          "description": "Путь к звуковому файлу. Если поле пустое, используется файл sounds/if.wav из расширения."
         },
         "ifSound.triggerPattern": {
           "type": "string",
           "default": "\\bif\\s$",
-          "description": "Regex pattern checked against text right before cursor."
+          "description": "Регулярное выражение проверяется по тексту, находящемуся непосредственно перед курсором."
         },
         "ifSound.cooldownMs": {
           "type": "number",
-          "default": 250,
-          "description": "Cooldown to avoid multiple triggers on quick edits."
+          "default": 450,
+          "description": "Задержка для предотвращения многократного срабатывания при быстром редактировании."
         }
       }
     }
